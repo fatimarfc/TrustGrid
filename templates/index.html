@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import phone_alert, phishing_hook, fee_trap_card_illo, urgent_deadline_card_illo, hooded_figure %}
+
+{% block title %}Check an Offer — TrustGrid by Fatima{% endblock %}
+
+{% block content %}
+<section class="hero-home" aria-labelledby="home-hero-heading">
+  <div class="hero-copy">
+    <p class="hero-tagline">Paste an offer. Spot the red flags. Stay safe.</p>
+    <h1 id="home-hero-heading">Check a suspicious scholarship or job message</h1>
+    <p class="lead">
+      Paste an email, WhatsApp message, SMS, or message from an agent below. TrustGrid highlights common scam red flags in plain language so you can pause and verify before sending money or personal documents.
+    </p>
+    <a href="#offer-text" class="btn btn-primary" id="hero-cta-btn">Check an offer</a>
+  </div>
+
+  <div class="hero-visual">
+    {{ phone_alert() }}
+  </div>
+</section>
+
+<section class="card" id="checker-card" aria-labelledby="checker-heading">
+  <h2 id="checker-heading" class="visually-hidden">Offer Message Checker</h2>
+
+  <div class="privacy-notice" role="note">
+    <strong>Your privacy:</strong> Please do not paste passwords, OTP codes, bank details or ID numbers. Nothing you paste is saved.
+  </div>
+
+  {% if error_message %}
+  <div class="alert-error" role="alert">
+    {{ error_message }}
+  </div>
+  {% endif %}
+
+  <form action="{{ url_for('check_offer') }}" method="POST" class="checker-form">
+    <div class="form-group">
+      <label for="offer-text" class="form-label">
+        Paste the scholarship or job offer message here (Roman English/Urdu or English):
+      </label>
+      <textarea
+        id="offer-text"
+        name="offer_text"
+        rows="9"
+        class="text-input"
+        placeholder="Example: Congratulations! You have been selected for a guaranteed scholarship. Please send a processing fee via JazzCash today..."
+        required
+      ></textarea>
+    </div>
+
+    <div class="examples-box" aria-labelledby="examples-label">
+      <p id="examples-label" class="examples-title">Not sure what to test? Try an example:</p>
+      <div class="example-buttons">
+        <button type="button" class="btn btn-secondary" data-example="scholarship_scam">
+          Try an example: Scholarship scam
+        </button>
+        <button type="button" class="btn btn-secondary" data-example="job_scam">
+          Try an example: Job scam
+        </button>
+        <button type="button" class="btn btn-secondary" data-example="legitimate_offer">
+          Try an example: Legitimate message
+        </button>
+        <button type="button" class="btn btn-text" id="clear-text-btn">
+          Clear
+        </button>
+      </div>
+      <p id="example-status" class="visually-hidden" aria-live="polite"></p>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-primary">
+        Check this offer
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="tricks-section" aria-labelledby="tricks-heading">
+  <h2 id="tricks-heading">Common scam tricks</h2>
+  <div class="tricks-grid">
+    <article class="card trick-card">
+      <div class="trick-illo">{{ fee_trap_card_illo() }}</div>
+      <h3>The fee trap</h3>
+      <p>Scammers often demand a processing, registration, or visa fee before a genuine offer exists.</p>
+    </article>
+
+    <article class="card trick-card">
+      <div class="trick-illo">{{ urgent_deadline_card_illo() }}</div>
+      <h3>The urgent deadline</h3>
+      <p>Messages that push you to pay or reply within hours try to stop you from checking first.</p>
+    </article>
+
+    <article class="card trick-card">
+      <div class="trick-illo">{{ hooded_figure() }}</div>
+      <h3>The too-good-to-be-true offer</h3>
+      <p>Claims of guaranteed visas, 100% selection, or no-interview jobs are common bait.</p>
+    </article>
+  </div>
+</section>
+
+<section class="card how-scams-card" aria-labelledby="awareness-heading">
+  <div class="how-scams-copy">
+    <h2 id="awareness-heading">How scams work</h2>
+    <p>
+      Fake scholarship and job offers hook people with exciting promises, create artificial urgency, and steer conversations onto free email accounts or personal messaging apps.
+    </p>
+    <p class="how-scams-note">
+      TrustGrid scans your message locally in memory for seven common warning signs — advance money requests, unrealistic guarantees, urgency, suspicious contacts, sensitive document or OTP requests, poor writing, and unsolicited selection claims — without saving anything.
+    </p>
+  </div>
+  <div class="how-scams-visual">
+    {{ phishing_hook() }}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Fill the textarea with a chosen example message without making any network call.
+  const exampleMessages = {{ examples | tojson }};
+  const textarea = document.getElementById("offer-text");
+  const statusRegion = document.getElementById("example-status");
+  const exampleButtons = document.querySelectorAll("[data-example]");
+  const clearButton = document.getElementById("clear-text-btn");
+  const heroCtaButton = document.getElementById("hero-cta-btn");
+
+  exampleButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const key = button.getAttribute("data-example");
+      if (exampleMessages[key]) {
+        textarea.value = exampleMessages[key];
+        textarea.focus();
+        statusRegion.textContent = "Loaded example message into the text box.";
+      }
+    });
+  });
+
+  if (clearButton) {
+    clearButton.addEventListener("click", function () {
+      textarea.value = "";
+      textarea.focus();
+      statusRegion.textContent = "Cleared the text box.";
+    });
+  }
+
+  if (heroCtaButton) {
+    heroCtaButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      textarea.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "center"
+      });
+      textarea.focus({ preventScroll: true });
+    });
+  }
+</script>
+{% endblock %}

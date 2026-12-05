@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import about_why_illo, about_how_illo, about_limitations_illo %}
+
+{% block title %}About This Project — TrustGrid by Fatima{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>About this project</h1>
+  <p class="lead">
+    An open, beginner-friendly awareness tool built with Python and Flask to help students and job seekers spot suspicious scholarship and job offers.
+  </p>
+</section>
+
+<section class="card about-section" aria-labelledby="why-heading">
+  <div class="about-text">
+    <h2 id="why-heading">Why I built this</h2>
+    <p>
+      Students and families with limited resources are often targeted by fake “guaranteed visa” agents, scholarship scams that demand advance fees, and suspicious job offers on WhatsApp. When you’re doing your best to find a genuine opportunity, a convincing message can persuade you to pay up or share personal information before you’ve had time to think it through. I wanted to build a simple, reliable tool anyone could use right away—free and without signing up—to check questionable messages and spot common red flags early.
+    </p>
+    <p>
+      The Kaggle Python course taught me the basics: variables, conditions, loops, functions, and working with strings and lists. Turning those skills into a real project, though, was a different challenge from working through practice exercises. While building the checker, I chose clear, transparent Python rules instead of a black box, added support for phrases in English, Roman English/Urdu or English, and wrote unit tests to catch problems when I made changes. I also kept the design clean and accessible, with privacy at the forefront: messages users paste aren’t stored or sent anywhere else.
+
+    </p>
+  </div>
+  <div class="about-illustration">
+    {{ about_why_illo() }}
+  </div>
+</section>
+
+<section class="card about-section about-section--reverse" aria-labelledby="how-heading">
+  <div class="about-text">
+    <h2 id="how-heading">How it works</h2>
+    <p>
+      This application uses a transparent, rule-based Python analyzer (no external APIs and no black-box AI). When you paste a message, small functions scan the text for seven well-known red-flag categories — such as advance fee requests, unrealistic guarantees, urgency pressure, free email or WhatsApp-only contact details, requests for sensitive documents or OTPs, poor writing quality, and unsolicited selection claims.
+    </p>
+    <p>
+      Each matched category adds its weight to a 0–100 risk score and displays a one-sentence explanation of why that pattern is risky. Your pasted text is never saved, logged, or sent to any third party.
+    </p>
+  </div>
+  <div class="about-illustration">
+    {{ about_how_illo() }}
+  </div>
+</section>
+
+<section class="card about-section" aria-labelledby="limitations-heading">
+  <div class="about-text">
+    <h2 id="limitations-heading">Limitations</h2>
+    <p>
+      This tool is strictly an educational awareness aid and is never 100% accurate. Because it relies on keyword and pattern rules, it cannot check whether a website is real, verify a company's registration, or detect brand-new scam phrasing that is not in the rule list. It can also flag genuine messages by mistake (for example, if a real message mentions an application fee or uses urgent wording). Always verify any offer directly through the official website of the university or employer before taking action.
+    </p>
+  </div>
+  <div class="about-illustration">
+    {{ about_limitations_illo() }}
+  </div>
+</section>
+
+<div class="actions-bottom">
+  <a href="{{ url_for('home') }}" class="btn btn-primary">Back to the checker</a>
+</div>
+{% endblock %}

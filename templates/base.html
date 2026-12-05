@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TrustGrid by Fatima{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('home') }}" class="brand" aria-label="TrustGrid by Fatima — Home">
+        <!-- 2x2 rounded grid logo mark: three berry squares and one marigold square with a dark berry check mark -->
+        <svg class="brand-logo" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="16" height="16" rx="4.5" fill="#B0245B"></rect>
+          <rect x="22" y="2" width="16" height="16" rx="4.5" fill="#8F1C49"></rect>
+          <rect x="2" y="22" width="16" height="16" rx="4.5" fill="#B0245B"></rect>
+          <rect x="22" y="22" width="16" height="16" rx="4.5" fill="#F6B93B"></rect>
+          <path d="M26.5 30.2L29.1 32.8L34 27.5" stroke="#5A1230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-stack">
+          <span class="brand-name">TrustGrid</span>
+          <span class="brand-byline">by Fatima</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li>
+            <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' or request.endpoint == 'check_offer' %}is-active{% endif %}">
+              Check an Offer
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}is-active{% endif %}">
+              About This Project
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">TrustGrid</span>
+        <span class="footer-byline">by Fatima</span>
+      </div>
+      <p class="footer-note">
+        Built as a student Computer Science awareness project. This tool checks text patterns only and does not store or log anything you paste.
+      </p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
